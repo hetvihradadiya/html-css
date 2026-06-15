@@ -3,7 +3,7 @@
 
 console.log("scripts");
 
-const name = "Hetu";
+// const name = "Hetu";
 
 const h1 = document.querySelector(".heading-primary");
 
@@ -13,9 +13,42 @@ const h1 = document.querySelector(".heading-primary");
 //   h1.style.padding = "5rem";
 // });
 
-const year = document.querySelector(".year");
+const yearEl = document.querySelector(".year");
 const yr = new Date().getFullYear();
-year.textContent = yr;
+yearEl.textContent = yr;
+
+const navBtnEl = document.querySelector(".btn-mobile-nav");
+const headerEl = document.querySelector(".header");
+
+navBtnEl.addEventListener("click", function () {
+  console.log("button clicked");
+  headerEl.classList.toggle("nav-open");
+});
+
+const allLinks = document.querySelectorAll("a:link");
+
+allLinks.forEach(function (link) {
+  link.addEventListener("click", function (e) {
+    e.preventDefault();
+    const href = link.getAttribute("href");
+
+    if (href === "#") {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    }
+
+    if (href != "#" && href.startsWith("#")) {
+      const sectionEl = document.querySelector(href);
+      sectionEl.scrollIntoView({ behavior: "smooth" });
+    }
+
+    if (link.classList.contains("main-nav-link")) {
+      classList.toggle("nav-open");
+    }
+  });
+});
 
 function checkFlexGap() {
   var flex = document.createElement("div");
